@@ -27,8 +27,8 @@
 // and the output path as argv[3], or set MAKEFUN_INPUT_DIR /
 // MAKEFUN_OUTPUT_DIR. Deterministic: no randomness, no network.
 
-import { dirname, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { basename, join } from "node:path";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
 
 type Game = {
   id: string;
