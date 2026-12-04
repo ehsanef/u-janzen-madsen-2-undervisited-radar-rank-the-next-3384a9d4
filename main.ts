@@ -27,7 +27,7 @@
 // and the output path as argv[3], or set MAKEFUN_INPUT_DIR /
 // MAKEFUN_OUTPUT_DIR. Deterministic: no randomness, no network.
 
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 
 type Game = {
@@ -200,9 +200,8 @@ function main(): void {
     }
   }
   try {
-    mkdirSync(outPath.slice(0, outPath.lastIndexOf("/")) || ".", {
-      recursive: true,
-    });
+    const dir = dirname(outPath);
+    if (dir && dir !== ".") mkdirSync(dir, { recursive: true });
   } catch {
     // output dir may already exist
   }
